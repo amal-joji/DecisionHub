@@ -29,6 +29,13 @@ export function downloadFile(content: string, filename: string, mimeType: string
 }
 
 /**
+ * Escapes and wraps a string value for safe CSV cell inclusion.
+ */
+export function formatCsvCell(value: string): string {
+  return `"${value.replace(/"/g, '""')}"`;
+}
+
+/**
  * Generates and downloads a CSV of the final project rankings and criterion group scores.
  */
 export function exportRankingsToCSV(
@@ -46,7 +53,7 @@ export function exportRankingsToCSV(
     const row: (string | number)[] = [
       r.rank,
       r.projectCode,
-      `"${r.projectName.replace(/"/g, '""')}"`,
+      formatCsvCell(r.projectName),
       r.finalScore.toFixed(2),
       r.gapFromTop.toFixed(2),
     ];
@@ -95,16 +102,16 @@ export function exportEvaluationsToCSV(
 
     return [
       e.id,
-      `"${s?.name || e.stakeholderId}"`,
-      `"${s?.role || 'Evaluator'}"`,
-      `"${s?.department || 'N/A'}"`,
+      formatCsvCell(s?.name || e.stakeholderId),
+      formatCsvCell(s?.role || 'Evaluator'),
+      formatCsvCell(s?.department || 'N/A'),
       p?.projectId || e.projectId,
-      `"${(p?.name || '').replace(/"/g, '""')}"`,
-      `"${(c?.name || '').replace(/"/g, '""')}"`,
+      formatCsvCell(p?.name || ''),
+      formatCsvCell(c?.name || ''),
       c?.weight || 0,
       e.score,
       e.confidence || 4,
-      `"${(e.rationale || '').replace(/"/g, '""')}"`,
+      formatCsvCell(e.rationale || ''),
       e.submittedAt,
     ].join(',');
   });
