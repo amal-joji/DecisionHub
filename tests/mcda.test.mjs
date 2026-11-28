@@ -226,5 +226,20 @@ it('detects when weight shift causes rank 1 project to switch', () => {
   assert.equal(simulated[0].projectId, 'p2');
 });
 
+// TEST 8: Zero-weight criteria edge case
+it('handles all-zero criteria weights without producing NaN scores', () => {
+  const projects = [{ id: 'p1', name: 'Project Zero' }];
+  const criteria = [
+    { id: 'c1', weight: 0 },
+    { id: 'c2', weight: 0 },
+  ];
+  const evaluations = [
+    { projectId: 'p1', criterionId: 'c1', score: 8 },
+  ];
+  const rankings = calculateWSM(projects, criteria, evaluations, [{ id: 's1' }]);
+  assert.equal(rankings[0].finalScore, 0);
+  assert.equal(Number.isNaN(rankings[0].finalScore), false);
+});
+
 console.log(`\nTest Results: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);
