@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
-    "test": "node tests/mcda.test.mjs"
+    "test": "node tests/mcda.test.mjs",
+    "test:all": "node tests/mcda.test.mjs && node tests/export.test.mjs"
   },
   "dependencies": {
     "next": "14.2.15",
