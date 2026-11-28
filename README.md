@@ -115,7 +115,7 @@ npm.cmd install
 
 ### Step 3: Run the Automated Unit Tests
 ```powershell
-node tests/mcda.test.mjs
+npm.cmd run test:all
 ```
 
 ### Step 4: Start the Development Server
